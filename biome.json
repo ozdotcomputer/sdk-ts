@@ -1,0 +1,126 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": false,
+    "includes": ["**", "!**/dist", "!openapi", "!fixtures"]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "double",
+      "semicolons": "always"
+    }
+  },
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "correctness": {
+        "preset": "all",
+        "noNodejsModules": "off",
+        "noUnresolvedImports": "off"
+      },
+      "suspicious": {
+        "preset": "all",
+        "useAwait": "off",
+        "noEqualsToNull": "off",
+        "noUnnecessaryConditions": "off"
+      },
+      "security": {
+        "preset": "all"
+      },
+      "style": {
+        "useNamingConvention": "off",
+        "noJsxLiterals": "off",
+        "useDestructuring": "off",
+        "noExcessiveLinesPerFile": "off",
+        "useConsistentTypeDefinitions": "off",
+        "useGlobalThis": "off",
+        "useErrorCause": "off",
+        "noProcessEnv": "off",
+        "noDefaultExport": "off"
+      },
+      "complexity": {
+        "noVoid": "off",
+        "noExcessiveCognitiveComplexity": "off",
+        "noExcessiveLinesPerFunction": "off",
+        "noUselessUndefined": "off",
+        "useLiteralKeys": "off"
+      },
+      "performance": {
+        "noJsxPropsBind": "off",
+        "noDelete": "off",
+        "useTopLevelRegex": "off",
+        "noAwaitInLoops": "off",
+        "noNamespaceImport": "off"
+      }
+    },
+    "domains": {
+      "project": "recommended",
+      "test": "recommended",
+      "types": "recommended",
+      "astro": "none",
+      "next": "none",
+      "playwright": "none",
+      "qwik": "none",
+      "react": "none",
+      "reactNative": "none",
+      "solid": "none",
+      "svelte": "none",
+      "tailwind": "none",
+      "turborepo": "none",
+      "vue": "none"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["scripts/**", "**/*.mjs"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noConsole": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noMisplacedAssertion": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/index.ts"],
+      "linter": {
+        "rules": {
+          "performance": {
+            "noBarrelFile": "off",
+            "noReExportAll": "off"
+          }
+        }
+      }
+    }
+  ]
+}

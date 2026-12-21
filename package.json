@@ -1,0 +1,48 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "name": "@ozdotcomputer/sdk-ts",
+  "version": "0.0.0",
+  "description": "Zero-dependency TypeScript client for the Oz /v1 device wire.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozdotcomputer/sdk-ts.git"
+  },
+  "homepage": "https://oz.computer",
+  "bugs": "https://github.com/ozdotcomputer/sdk-ts/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "lint": "biome check .",
+    "lint:ci": "biome ci . --diagnostic-level=error",
+    "lint:fix": "biome check --write .",
+    "prepack": "pnpm build",
+    "test": "node --test 'src/**/*.test.ts'",
+    "typecheck": "tsc -p tsconfig.test.json"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/node": "26.6.5",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=26"
+  }
+}
