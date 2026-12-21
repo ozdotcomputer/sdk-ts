@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/package.json",
   "name": "@ozdotcomputer/sdk-ts",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency TypeScript client for the Oz /v1 device wire.",
   "license": "Apache-2.0",
   "repository": {

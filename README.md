@@ -4,6 +4,8 @@ Zero-dependency TypeScript client for the Oz `/v1` device wire. Types are
 generated from the OpenAPI spec in [`openapi/v1.json`](openapi/v1.json); the
 contract fixtures in [`fixtures/`](fixtures) run in CI.
 
+Docs: <https://docs.oz.computer>. API reference: <https://docs.oz.computer/api/>.
+
 ```sh
 pnpm add @ozdotcomputer/sdk-ts
 ```
@@ -80,7 +82,7 @@ gets an advisory and a cutoff date, after which runtimes answer it with
 - What happens on our side: server-side metrics only, never transcript text or
   audio.
 
-Full text: <https://oz.computer/what-we-collect>.
+Full text: <https://docs.oz.computer/what-we-collect/>. Hosted runtimes: <https://oz.computer/data-policy>.
 
 ## Contributing
 
