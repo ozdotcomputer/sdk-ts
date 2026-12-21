@@ -69,8 +69,6 @@ export type DeviceConfig = {
       readonly nickname: string | null;
       readonly pronouns: string | null;
       readonly role: string;
-      readonly dob: string | null;
-      readonly voice_note: string | null;
     }[];
     readonly member_relations: readonly string[];
     readonly visitors: readonly {
