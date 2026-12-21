@@ -42,11 +42,11 @@ nothing new. A different body fails with code `conflict`. There is no
 
 ## Other endpoints
 
-| Method | Endpoint | Does |
-|---|---|---|
-| `audio({ audio, meta })` | `POST /v1/audio` | Uploads one audio chunk (multipart) for the runtime to transcribe |
-| `heartbeat(status)` | `PUT /v1/device/heartbeat` | Reports device status |
-| `config()` | `GET /v1/device/config` | Reads device settings and the group profile |
+| Method                   | Endpoint                   | Does                                                              |
+| ------------------------ | -------------------------- | ----------------------------------------------------------------- |
+| `audio({ audio, meta })` | `POST /v1/audio`           | Uploads one audio chunk (multipart) for the runtime to transcribe |
+| `heartbeat(status)`      | `PUT /v1/device/heartbeat` | Reports device status                                             |
+| `config()`               | `GET /v1/device/config`    | Reads device settings and the group profile                       |
 
 Every method takes an optional `{ signal }` last.
 
