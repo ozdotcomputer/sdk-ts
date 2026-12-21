@@ -14,14 +14,13 @@ an issue.
 ## Generated code
 
 `openapi/`, `fixtures/` and `src/generated.ts` come from the spec and
-fixtures the Oz runtime publishes. Do not edit them by hand. Everything you need
+fixtures `sdk-effect` publishes. Do not edit them by hand. Everything you need
 to build and test the client is in this repo: `src/generated.ts` is written by
-`pnpm generate` from `openapi/device.json`, and CI fails when it is out of date.
+`pnpm generate` from `openapi/v1.json`, and CI fails when it is out of date.
 
-Maintainers refresh `openapi/` and `fixtures/` when the device contract changes,
-with `pnpm vendor`, which keeps only the `/v1` paths and the schemas they use.
-Once `sdk-effect` publishes the spec and fixtures as release assets, they come
-from there.
+Maintainers refresh `openapi/` and `fixtures/` from an `sdk-effect` release
+with `pnpm vendor <dir>`, where `<dir>` holds the release's `openapi/v1.json`
+and `fixtures/`. The files are copied unchanged.
 
 PRs that edit generated code are closed with thanks and a pointer to
 [`sdk-effect`](https://github.com/ozdotcomputer/sdk-effect).
