@@ -6,7 +6,7 @@
 // <dir> holds the release's openapi/v1.json and fixtures/ (the unpacked
 // contract.tar.gz asset, or an sdk-effect checkout at the release tag).
 // The spec's info block, paths and schemas come from sdk-effect as is.
-import { copyFileSync, readdirSync } from "node:fs";
+import { copyFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import process from "node:process";
 
@@ -18,6 +18,14 @@ if (!dir) {
 
 copyFileSync(join(dir, "openapi/v1.json"), "openapi/v1.json");
 const fixtures = readdirSync(join(dir, "fixtures")).filter((name) => name.endsWith(".json"));
+if (fixtures.length === 0) {
+  console.error(`no fixtures in ${join(dir, "fixtures")}`);
+  process.exit(1);
+}
+// A fixture the release dropped must not linger and keep passing tests.
+for (const name of readdirSync("fixtures")) {
+  if (name.endsWith(".json") && !fixtures.includes(name)) rmSync(join("fixtures", name));
+}
 for (const name of fixtures) {
   copyFileSync(join(dir, "fixtures", name), join("fixtures", name));
 }
