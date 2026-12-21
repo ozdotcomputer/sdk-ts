@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { VERSION } from "./index.ts";
+import { VERSION } from "./version.ts";
 
 test("VERSION matches package.json", () => {
   const pkg: unknown = JSON.parse(

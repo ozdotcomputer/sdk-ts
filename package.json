@@ -29,12 +29,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "generate": "node scripts/generate.mjs",
     "lint": "biome check .",
     "lint:ci": "biome ci . --diagnostic-level=error",
     "lint:fix": "biome check --write .",
     "prepack": "pnpm build",
     "test": "node --test 'src/**/*.test.ts'",
-    "typecheck": "tsc -p tsconfig.test.json"
+    "typecheck": "tsc -p tsconfig.test.json",
+    "vendor": "node scripts/vendor.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
@@ -44,5 +46,11 @@
   "packageManager": "pnpm@11.21.0",
   "engines": {
     "node": ">=26"
-  }
+  },
+  "keywords": [
+    "oz",
+    "transcripts",
+    "openapi",
+    "client"
+  ]
 }
