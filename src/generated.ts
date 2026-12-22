@@ -13,7 +13,7 @@ export type AudioMeta = {
 
 export type AudioMetaEncoded = AudioMeta;
 
-/** Audio chunk stored; STT scheduled asynchronously */
+/** Audio chunk stored; STT scheduled asynchronously (clients bot test) */
 export type AudioUploaded = {
   readonly chunk_id: string;
   readonly duplicate: boolean;
@@ -320,7 +320,7 @@ export type Problem =
 
 /** Request and response types of each /v1 operation, keyed by operation name. */
 export interface Operations {
-  /** Audio chunk stored; STT scheduled asynchronously */
+  /** Audio chunk stored; STT scheduled asynchronously (clients bot test) */
   readonly audio: {
     readonly request: {
       readonly audio: Blob;
