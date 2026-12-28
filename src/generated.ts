@@ -9,9 +9,16 @@ export type AudioMeta = {
   readonly clock_synced: boolean;
   readonly stream?: string;
   readonly device_ref?: string;
+  readonly session?: AudioSession;
 };
 
 export type AudioMetaEncoded = AudioMeta;
+
+/** Client capture session shared by a device's streams */
+export type AudioSession = {
+  readonly id: string;
+  readonly started_at: string;
+};
 
 /** Audio chunk stored; STT scheduled asynchronously */
 export type AudioUploaded = {
